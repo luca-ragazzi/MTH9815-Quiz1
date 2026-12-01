@@ -1,0 +1,12 @@
+# Build outputs (re-created by make)
+build/
+bin/
+
+# macOS and editor clutter
+.DS_Store
+.vscode/
+.claude/settings.local.json
+
+# Assignment handout: course material, kept out of the repository.
+# Each exercise's docs/requirements.md restates its exercise.
+*.docx
