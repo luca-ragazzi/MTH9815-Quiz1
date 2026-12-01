@@ -41,7 +41,7 @@ returns 0 when every test passes and 1 otherwise, so `make test` fails when any 
    sanitizers.
 7. **Never weaken a test to make it pass.** A failing test means the code is wrong or the
    requirement is unclear. Fix the code, or ask.
-8. Test names say what is checked (`RemoveInternalNodeThatMustSiftUp`, not `Test7`).
+8. Test names say what is checked (`TimSortNonStrictDescendingRuns`, not `Test7`).
 
 ## 3. Running the tests
 
@@ -55,18 +55,23 @@ Each test prints a `RUN` line and an `OK` or `FAILED` line, and a summary closes
 ```
 [ RUN      ] EmptyArray
 [       OK ] EmptyArray
+[ RUN      ] SingleElement
+[       OK ] SingleElement
 ...
-[==========] 16 tests ran: 16 passed, 0 failed.
+[==========] 20 tests ran: 20 passed, 0 failed.
 ```
 
-A failed expectation is reported under its test, like this (illustration):
+If an expectation fails, the failure is reported under its test. This is an illustration of
+what a broken implementation would print:
 
 ```
 [ RUN      ] KnownExample
-    tests/test_sorting.cpp:57: EXPECT_EQ(actual, expected) failed [QuickSort]
-      actual:   {0, -3, 1, 2, 5, 5, 6, 9}
+    tests/test_bonus_sorting.cpp:78: EXPECT_EQ(values, expected) failed [TimSort]
+      actual:   {-3, 0, 1, 2, 5, 6, 5, 9}
       expected: {-3, 0, 1, 2, 5, 5, 6, 9}
 [  FAILED  ] KnownExample
+...
+[==========] 20 tests ran: 19 passed, 1 failed.
 ```
 
 ## 4. Adding a test
@@ -95,7 +100,7 @@ one algorithm's weak spots follow the general ones.
 | `EmptyArray`, `SingleElement`, `TwoElements` | The smallest inputs | FR-4 |
 | `KnownExample` | `{5,2,9,1,5,6,-3,0}` becomes the hand-computed `{-3,0,1,2,5,5,6,9}` | FR-2, FR-3 |
 | `SortsInPlace` | The vector's storage is the same before and after | FR-2 |
-| `AlreadySorted`, `ReverseSorted`, `AllEqual` | Classic patterns | FR-4 |
+| `AlreadySortedReverseSortedAllEqual` | Classic patterns: ascending, descending, and 300 equal values | FR-4 |
 | `ManyDuplicates`, `NegativeAndPositiveValues`, `ExtremeValues` | Value distributions | FR-3, FR-4 |
 | `EverySmallSizeRandomized` | Every size from 0 to 64, five seeds each | FR-2, FR-3 |
 | `LargeRandomArray` | 3,000 values over the full `int` range | FR-2, FR-3 |
@@ -109,6 +114,5 @@ one algorithm's weak spots follow the general ones.
 | `BucketSortSkewedDistribution` | 2,999 values in [0, 100] plus one `INT_MAX`, which puts almost everything into one bucket (the worst case) | FR-2 |
 | `BucketSortTwoDistinctExtremes` | Only `INT_MIN` and `INT_MAX`, repeated | FR-4 |
 
-**Complexity claims** are not unit-tested, because timing assertions are flaky. They are
-backed by the reasoning and the measured benchmarks in
-[`complexity.md`](complexity.md).
+**Complexity claims** are not unit-tested, because timing assertions are flaky. The
+reasoning behind each bound is in [`complexity.md`](complexity.md).

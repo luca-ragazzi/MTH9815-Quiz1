@@ -143,8 +143,8 @@ TEST(TimSortNaturalRuns) {
     std::uniform_int_distribution<int> length_distribution(1, 300);
     std::vector<int> runs;
     for (int run = 0; run < 40; ++run) {
-        std::vector<int> chunk = RandomValues(static_cast<std::size_t>(length_distribution(generator)),
-                                              -1000, 1000, static_cast<unsigned>(run));
+        const auto length = static_cast<std::size_t>(length_distribution(generator));
+        std::vector<int> chunk = RandomValues(length, -1000, 1000, static_cast<unsigned>(run));
         std::sort(chunk.begin(), chunk.end());
         if (run % 3 == 1) {
             std::reverse(chunk.begin(), chunk.end());

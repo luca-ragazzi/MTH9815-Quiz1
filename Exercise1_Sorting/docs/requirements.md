@@ -18,7 +18,7 @@
 | FR-3 | After the call, the vector holds exactly the same values as before, with the same multiplicities, in sorted order. Nothing is lost, duplicated or invented. |
 | FR-4 | Every function handles: an empty array, a single element, duplicates, all-equal values, negative values, `INT_MIN` and `INT_MAX`, and already-sorted and reverse-sorted input. |
 | FR-5 | Each function implements the algorithm it is named after. It must not delegate to a standard-library sort (see coding standards §9). |
-| FR-6 | A command-line program, `sort_demo`, runs any of the algorithms on a sample array, on numbers the user supplies, or as a timing benchmark. Its contract is in [`running.md`](running.md). |
+| FR-6 | A command-line program, `sort_demo`, runs any of the algorithms on a sample array or on numbers the user supplies. Its contract is in [`running.md`](running.md). |
 
 ## 3. Algorithm specifications
 

@@ -17,8 +17,8 @@
 | FR-2 | Each function takes a `std::vector<int>&` and sorts it **in place** into ascending (non-decreasing) order. |
 | FR-3 | Afterwards the vector holds exactly the same values with the same multiplicities. |
 | FR-4 | Every function handles: an empty array, a single element, duplicates, all-equal values, negative values, `INT_MIN` and `INT_MAX` (including both at once, the widest possible range), and already-sorted and reverse-sorted input. |
-| FR-5 | **Document the complexity** (best, average and worst time, extra space, stability) of each algorithm in its header comment and in [`complexity.md`](complexity.md), with the reasoning behind each bound and timings measured on real runs. |
-| FR-6 | A command-line program, `bonus_sort_demo`, runs any of the algorithms on a sample array, on numbers the user supplies, or as a timing benchmark. Its contract is in [`running.md`](running.md). |
+| FR-5 | **Document the complexity** (best, average and worst time, extra space, stability) of each algorithm in its header comment and in [`complexity.md`](complexity.md), with the reasoning behind each bound. |
+| FR-6 | A command-line program, `bonus_sort_demo`, runs any of the algorithms on a sample array or on numbers the user supplies. Its contract is in [`running.md`](running.md). |
 
 ## 3. Algorithm specifications
 
@@ -79,8 +79,7 @@ Exercise4_Bonus_Sorting/
 
 1. `make` builds `bin/bonus_sort_demo` and `bin/bonus_sort_tests` with zero warnings.
 2. `make test` and `make sanitize` report every test passed.
-3. `complexity.md` gives every bound in the table above with its reasoning, and timings
-   measured with `bonus_sort_demo bench`.
+3. `complexity.md` gives every bound in the table above with its reasoning.
 
 ## 9. Out of scope
 

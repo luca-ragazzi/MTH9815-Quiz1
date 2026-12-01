@@ -41,7 +41,7 @@ returns 0 when every test passes and 1 otherwise, so `make test` fails when any 
    sanitizers.
 7. **Never weaken a test to make it pass.** A failing test means the code is wrong or the
    requirement is unclear. Fix the code, or ask.
-8. Test names say what is checked (`RemoveInternalNodeThatMustSiftUp`, not `Test7`).
+8. Test names say what is checked (`AddMatchesHandComputedLevelOrder`, not `Test7`).
 
 ## 3. Running the tests
 
@@ -53,20 +53,26 @@ make sanitize    # the same tests under AddressSanitizer + UndefinedBehaviorSani
 Each test prints a `RUN` line and an `OK` or `FAILED` line, and a summary closes the run:
 
 ```
-[ RUN      ] EmptyArray
-[       OK ] EmptyArray
+[ RUN      ] NewHeapIsEmpty
+[       OK ] NewHeapIsEmpty
+[ RUN      ] MaxOnEmptyHeapThrows
+[       OK ] MaxOnEmptyHeapThrows
 ...
-[==========] 16 tests ran: 16 passed, 0 failed.
+[==========] 11 tests ran: 11 passed, 0 failed.
 ```
 
-A failed expectation is reported under its test, like this (illustration):
+If an expectation fails, the failure is reported under its test. This is an illustration of
+what a broken implementation would print:
 
 ```
-[ RUN      ] KnownExample
-    tests/test_sorting.cpp:57: EXPECT_EQ(actual, expected) failed [QuickSort]
-      actual:   {0, -3, 1, 2, 5, 5, 6, 9}
-      expected: {-3, 0, 1, 2, 5, 5, 6, 9}
-[  FAILED  ] KnownExample
+[ RUN      ] AddMatchesHandComputedLevelOrder
+    tests/test_max_heap.cpp:57: EXPECT_EQ(heap.ToVector(), expected[i]) failed
+      actual:   {5, 3, 17}
+      expected: {17, 3, 5}
+    tests/test_max_heap.cpp:58: EXPECT_TRUE(heap.IsValid()) failed
+[  FAILED  ] AddMatchesHandComputedLevelOrder
+...
+[==========] 11 tests ran: 10 passed, 1 failed.
 ```
 
 ## 4. Adding a test
@@ -113,18 +119,13 @@ Adding 5, 3, 17, 10, 84, 19, 6, 22, 9 in order (positions are level-order, root 
 |---|---|---|
 | `NewHeapIsEmpty` | `Size() == 0`, `IsEmpty()`, `IsValid()`, empty `ToVector()` | FR-5, FR-7 |
 | `MaxOnEmptyHeapThrows` | `Max()` throws `std::out_of_range` | FR-4 |
-| `AddSingleElement` | The heap has size 1, the element is the max, and the heap is valid | FR-3 |
-| `AddMatchesHandComputedLevelOrder` | The level order matches the table above after **every** add | FR-3, FR-6 |
-| `AddAscendingSequence` | Every new value rises to the root (the longest sift-up path) | FR-3 |
-| `AddDescendingSequence` | No swaps at all, so the level order equals the insertion order | FR-3 |
-| `AddDuplicates` | Equal values are all kept, and the heap stays valid | FR-3 |
-| `AddNegativeAndExtremeValues` | `INT_MIN`, `INT_MAX`, negatives and zero | FR-3 |
-| `InvariantsHoldAfterEveryRandomAdd` | 2,000 random adds (fixed seed). After each one: `IsValid()`, `Max()` equals the running maximum, `Size()` equals the count | FR-3, FR-4, FR-5 |
-| `ContentsArePreserved` | The sorted `ToVector()` equals the sorted inputs: nothing lost or invented | FR-3, FR-6 |
-| `LargeHeap` | 100,000 adds. The heap is valid and has the correct max at the end | NFR-5 |
+| `AddMatchesHandComputedLevelOrder` | The level order matches the table above after **every** add, starting from a single element | FR-3, FR-6 |
+| `AddAscendingAndDescending` | Ascending input: every new value rises to the root (the longest sift-up path). Descending input: no swaps at all, so the level order equals the insertion order | FR-3 |
+| `AddDuplicatesAndExtremes` | Duplicates, `INT_MIN`, `INT_MAX`, negatives and zero are all kept, and the heap stays valid | FR-3 |
+| `InvariantsHoldAfterEveryRandomAdd` | 2,000 random adds (fixed seed). After each one: `IsValid()`, `Max()` equals the running maximum, `Size()` equals the count. At the end, the sorted `ToVector()` equals the sorted inputs: nothing lost or invented | FR-3, FR-4, FR-5, FR-6 |
+| `LargeHeap` | 100,000 adds. The size is right and the heap is valid at the end | NFR-5 |
 | `WorksWithOtherTypes` | `MaxHeap<std::string>` and `MaxHeap<double>` | FR-1 |
-| `CopyIsDeepAndIndependent` | Adding to a copy leaves the original unchanged, and the reverse | FR-8 |
-| `CopyAssignmentIncludingSelf` | Copy assignment, including self-assignment | FR-8 |
+| `CopyIsDeepAndIndependent` | Adding to a copy leaves the original unchanged. Copy assignment, including self-assignment | FR-8 |
 | `MoveLeavesSourceEmpty` | Move construction and move assignment. The source is empty and still usable | FR-8 |
 | `PrintTreeDrawsSideways` | The exact text drawn for a three-node heap | FR-6 |
 

@@ -41,7 +41,7 @@ returns 0 when every test passes and 1 otherwise, so `make test` fails when any 
    sanitizers.
 7. **Never weaken a test to make it pass.** A failing test means the code is wrong or the
    requirement is unclear. Fix the code, or ask.
-8. Test names say what is checked (`RemoveInternalNodeThatMustSiftUp`, not `Test7`).
+8. Test names say what is checked (`RemoveLeafThatMustSiftUp`, not `Test7`).
 
 ## 3. Running the tests
 
@@ -53,20 +53,26 @@ make sanitize    # the same tests under AddressSanitizer + UndefinedBehaviorSani
 Each test prints a `RUN` line and an `OK` or `FAILED` line, and a summary closes the run:
 
 ```
-[ RUN      ] EmptyArray
-[       OK ] EmptyArray
+[ RUN      ] NewHeapIsEmpty
+[       OK ] NewHeapIsEmpty
+[ RUN      ] MaxOnEmptyHeapThrows
+[       OK ] MaxOnEmptyHeapThrows
 ...
-[==========] 16 tests ran: 16 passed, 0 failed.
+[==========] 25 tests ran: 25 passed, 0 failed.
 ```
 
-A failed expectation is reported under its test, like this (illustration):
+If an expectation fails, the failure is reported under its test. This is an illustration of
+what a broken implementation would print:
 
 ```
-[ RUN      ] KnownExample
-    tests/test_sorting.cpp:57: EXPECT_EQ(actual, expected) failed [QuickSort]
-      actual:   {0, -3, 1, 2, 5, 5, 6, 9}
-      expected: {-3, 0, 1, 2, 5, 5, 6, 9}
-[  FAILED  ] KnownExample
+[ RUN      ] RemoveLeafThatMustSiftUp
+    tests/test_max_heap.cpp:212: EXPECT_EQ(heap.ToVector(), (std::vector<int>{100, 85, 90, 50, 45, 80})) failed
+      actual:   {100, 50, 90, 85, 45, 80}
+      expected: {100, 85, 90, 50, 45, 80}
+    tests/test_max_heap.cpp:213: EXPECT_TRUE(heap.IsValid()) failed
+[  FAILED  ] RemoveLeafThatMustSiftUp
+...
+[==========] 25 tests ran: 24 passed, 1 failed.
 ```
 
 ## 4. Adding a test

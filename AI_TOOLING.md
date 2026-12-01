@@ -32,9 +32,14 @@
    (72 in total). It also ran them under AddressSanitizer and UndefinedBehaviorSanitizer.
    The sample output in each `running.md` was captured from the real programs, not typed
    by hand.
-5. **Independent review.** A separate Claude Code review agent checked the finished work
-   against the assignment before submission.
-6. **Submission.** The agent committed to git and pushed to GitHub with the GitHub CLI.
+5. **Submission.** The agent committed to git and pushed to GitHub with the GitHub CLI.
+   At the student's request, the repository was then made public.
+6. **Independent review.** After the first push, two checks were run against the
+   assignment: a separate Claude Code review agent, and a build-and-test of a fresh clone
+   downloaded from GitHub. Neither found a bug in the code. They did find documentation
+   that did not match the code: test names in the Exercise 2 testing guide, sample output
+   copied between exercises, and leftover mentions of a dropped benchmark mode. These were
+   fixed in a follow-up commit.
 
 ## Reproducing the workflow
 

@@ -39,8 +39,8 @@ Makefile   build, test, run, sanitize
 3. **Generate** the code so it satisfies the docs.
 4. **Verify** before reporting completion: `make test` and `make sanitize` must pass and the
    build must produce zero compiler warnings.
-5. **Keep docs truthful.** If program output changes, refresh the sample output in
-   `running.md` (and the measured timings in `complexity.md` for Exercise 4).
+5. **Keep docs truthful.** If program output or test names change, update `running.md` and
+   the test plan in `testing_guide.md` to match.
 
 ## Commands
 
